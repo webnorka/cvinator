@@ -1,0 +1,9 @@
+{
+  "name": "cvinator-hq",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "cvnator-hq": "bin/cvnator-hq"
+  }
+}
