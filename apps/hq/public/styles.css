@@ -1,0 +1,67 @@
+:root {
+  --bg: #101318;
+  --panel: #171c22;
+  --text: #e8edf3;
+  --muted: #9aa7b4;
+  --accent: #4dd2a7;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "IBM Plex Mono", system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #16202b, #0b0d12);
+}
+
+.shell { padding: 24px; }
+.hero { margin-bottom: 16px; }
+.hero h1 { margin: 0; letter-spacing: 0.5px; }
+.hero p { margin: 6px 0 0; color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+article {
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #222a33;
+}
+
+pre {
+  background: #0f141a;
+  padding: 12px;
+  border-radius: 8px;
+  color: #b9c7d6;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+input {
+  flex: 1;
+  background: #0f141a;
+  border: 1px solid #2a333e;
+  color: var(--text);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  color: #0b0d12;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}

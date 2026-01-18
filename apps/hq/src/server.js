@@ -1,4 +1,6 @@
 const http = require('node:http');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 const { readState, writeState } = require('./state');
 const { appendLog } = require('./log');
 
@@ -11,8 +13,26 @@ function readBody(req) {
   });
 }
 
+async function serveStatic(res, filePath, contentType) {
+  const raw = await fs.readFile(filePath);
+  res.writeHead(200, { 'Content-Type': contentType });
+  res.end(raw);
+}
+
 function createServer({ rootDir }) {
+  const publicDir = path.join(__dirname, '..', 'public');
+
   return http.createServer(async (req, res) => {
+    if (req.url === '/' && req.method === 'GET') {
+      return serveStatic(res, path.join(publicDir, 'index.html'), 'text/html');
+    }
+    if (req.url === '/app.js' && req.method === 'GET') {
+      return serveStatic(res, path.join(publicDir, 'app.js'), 'text/javascript');
+    }
+    if (req.url === '/styles.css' && req.method === 'GET') {
+      return serveStatic(res, path.join(publicDir, 'styles.css'), 'text/css');
+    }
+
     if (req.url === '/api/health') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: true }));
