@@ -1,0 +1,161 @@
+{
+  "project": {
+    "name": "CVINATOR",
+    "status": "planning",
+    "updated_at": "2026-01-18",
+    "owner": "unassigned"
+  },
+  "roadmap": {
+    "current_phase": "0-infra",
+    "next_milestone": "M1-hq-docs",
+    "link": "roadmap.md"
+  },
+  "tasks": {
+    "todo": [
+      {
+        "id": "T-0002",
+        "title": "Definir esquema DB y migraciones",
+        "priority": "high",
+        "status": "todo",
+        "owner": "unassigned",
+        "created_at": "2026-01-18"
+      },
+      {
+        "id": "T-0003",
+        "title": "Prototipo Core Engine (layout + railguards)",
+        "priority": "high",
+        "status": "todo",
+        "owner": "unassigned",
+        "created_at": "2026-01-18"
+      },
+      {
+        "id": "T-0004",
+        "title": "Editor UI con bloques y WYSIWYG basico",
+        "priority": "high",
+        "status": "todo",
+        "owner": "unassigned",
+        "created_at": "2026-01-18"
+      },
+      {
+        "id": "T-0005",
+        "title": "Pipeline de export (Skia) + preflight",
+        "priority": "high",
+        "status": "todo",
+        "owner": "unassigned",
+        "created_at": "2026-01-18"
+      },
+      {
+        "id": "T-0006",
+        "title": "Motor IA (traduccion + diff + scoring)",
+        "priority": "medium",
+        "status": "todo",
+        "owner": "unassigned",
+        "created_at": "2026-01-18"
+      },
+      {
+        "id": "T-0007",
+        "title": "Sistema de plugins (WASM + Rust) y manager",
+        "priority": "high",
+        "status": "todo",
+        "owner": "unassigned",
+        "created_at": "2026-01-18"
+      },
+      {
+        "id": "T-0008",
+        "title": "Servidor local HQ (cvnator-hq) con UI",
+        "priority": "medium",
+        "status": "todo",
+        "owner": "unassigned",
+        "created_at": "2026-01-18"
+      }
+    ],
+    "in_progress": [],
+    "review": [],
+    "done": [
+      {
+        "id": "T-0001",
+        "title": "Inicializar repo y estructura base",
+        "priority": "high",
+        "status": "done",
+        "owner": "unassigned",
+        "created_at": "2026-01-18",
+        "completed_at": "2026-01-18",
+        "links": ["AGENTS.md", "gemini.md", "roadmap.md", "docs/plans/2026-01-18-cvinator-design.md"]
+      }
+    ]
+  },
+  "adrs": [
+    {
+      "id": "ADR-0001",
+      "title": "Desktop-first macOS con Tauri + React y core Rust",
+      "status": "accepted",
+      "date": "2026-01-18",
+      "path": "docs/agents/adr/ADR-0001-desktop-tauri.md"
+    },
+    {
+      "id": "ADR-0002",
+      "title": "Sistema de plugins hibrido (WASM + Rust)",
+      "status": "accepted",
+      "date": "2026-01-18",
+      "path": "docs/agents/adr/ADR-0002-plugins-hibridos.md"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-0001",
+      "title": "Consistencia JS/Rust en layout compartido",
+      "impact": "high",
+      "status": "open",
+      "notes": "Definir contrato de layout y pruebas de snapshot."
+    },
+    {
+      "id": "R-0002",
+      "title": "Complejidad export Skia + ATS",
+      "impact": "high",
+      "status": "open",
+      "notes": "Prototipo temprano y validacion con templates."
+    }
+  ],
+  "blockers": [],
+  "modules": [
+    {
+      "id": "ui-shell",
+      "owner": "unassigned",
+      "status": "planned",
+      "notes": "React/Vite/TS"
+    },
+    {
+      "id": "core-engine",
+      "owner": "unassigned",
+      "status": "planned",
+      "notes": "Rust layout, railguards, export"
+    },
+    {
+      "id": "data-layer",
+      "owner": "unassigned",
+      "status": "planned",
+      "notes": "SQLite + SQLCipher"
+    },
+    {
+      "id": "ai-orchestrator",
+      "owner": "unassigned",
+      "status": "planned",
+      "notes": "OpenAI/Gemini/Ollama"
+    },
+    {
+      "id": "plugin-host",
+      "owner": "unassigned",
+      "status": "planned",
+      "notes": "WASM + Rust"
+    },
+    {
+      "id": "hq-server",
+      "owner": "unassigned",
+      "status": "planned",
+      "notes": "CLI local + UI"
+    }
+  ],
+  "locks": {
+    "active": []
+  }
+}
