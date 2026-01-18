@@ -1,5 +1,6 @@
 const http = require('node:http');
 const { readState, writeState } = require('./state');
+const { appendLog } = require('./log');
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
@@ -35,6 +36,20 @@ function createServer({ rootDir }) {
         const raw = await readBody(req);
         const json = JSON.parse(raw || '{}');
         await writeState(rootDir, json);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'bad_request' }));
+      }
+      return;
+    }
+
+    if (req.url === '/api/log' && req.method === 'POST') {
+      try {
+        const raw = await readBody(req);
+        const json = JSON.parse(raw || '{}');
+        await appendLog(rootDir, json.message || '');
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ ok: true }));
       } catch (err) {
