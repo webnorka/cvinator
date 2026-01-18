@@ -11,4 +11,9 @@ async function readState(rootDir) {
   return JSON.parse(raw);
 }
 
-module.exports = { readState, statePath };
+async function writeState(rootDir, data) {
+  const file = statePath(rootDir);
+  await fs.writeFile(file, JSON.stringify(data, null, 2));
+}
+
+module.exports = { readState, writeState, statePath };
