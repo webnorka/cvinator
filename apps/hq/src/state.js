@@ -1,0 +1,14 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+
+function statePath(rootDir) {
+  return path.join(rootDir, 'docs', 'agents', 'state.json');
+}
+
+async function readState(rootDir) {
+  const file = statePath(rootDir);
+  const raw = await fs.readFile(file, 'utf-8');
+  return JSON.parse(raw);
+}
+
+module.exports = { readState, statePath };
