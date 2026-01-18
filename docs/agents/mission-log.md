@@ -8,3 +8,4 @@
 - Se definio sistema de plugins hibrido (WASM + Rust) y instalacion local de terceros.
 - Se definio un centro de mando local separado (CLI `cvnator-hq`) con UI para estado y acciones.
 
+- Se implemento el servidor local HQ (CLI + UI estatica) con endpoints para estado y log.
