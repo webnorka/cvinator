@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+const { createServer } = require('../src/server');
+
+const args = process.argv.slice(2);
+const portArgIndex = args.indexOf('--port');
+const port = portArgIndex >= 0 ? Number(args[portArgIndex + 1]) : 7077;
+const rootArgIndex = args.indexOf('--root');
+const rootDir = rootArgIndex >= 0 ? args[rootArgIndex + 1] : process.cwd();
+
+const server = createServer({ rootDir });
+server.listen(port, () => {
+  const address = server.address();
+  const actualPort = typeof address === 'object' ? address.port : port;
+  console.log(`CVINATOR HQ -> http://127.0.0.1:${actualPort}`);
+});
